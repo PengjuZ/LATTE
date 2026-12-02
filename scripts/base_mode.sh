@@ -118,11 +118,11 @@ if [ ${abe_step} == "True" ];then
 fi
 
 # Output
-awk -v OFS="|" '{ gsub(/"Motif:|"/,"",$16); print$7,$10,$11,$16,$17,$18,$6 "\t" $1,$2,$3 "\t" $4}' single_te.bed > SingleTEReads
+awk -v OFS="|" '{ gsub(/"Motif:|"/,"",$16); print$7,$10,$11,$16,$17,$18 "\t" $1,$2,$3 "\t" $4}' single_te.bed > SingleTEReads
 #
-awk -v OFS="\t" '{ gsub(/"Motif:|"/,"",$16); te_length[$7"|"$10"|"$11"|"$16"|"$17"|"$18"|"$6]=$11-$10 ; sum[$7"|"$10"|"$11"|"$16"|"$17"|"$18"|"$6]+=1 } END { for (category in sum) printf "%s\t%d\t%.6f\n", category, sum[category], (sum[category]/te_length[category])/(NR/1000000) } ' single_te.bed > ReadCountAndTPM
+awk -v OFS="\t" '{ gsub(/"Motif:|"/,"",$16); te_length[$7"|"$10"|"$11"|"$16"|"$17"|"$18]=$11-$10 ; sum[$7"|"$10"|"$11"|"$16"|"$17"|"$18]+=1 } END { for (category in sum) printf "%s\t%d\t%.6f\n", category, sum[category], (sum[category]/te_length[category])/(NR/1000000) } ' single_te.bed > ReadCountAndTPM
 # RowName
-awk -v OFS="|" '$1!~/#/{ gsub(/"Motif:|"/,"",$10); print $1,$4,$5,$10,$11,$12,$7 }' $te_gff > RowName
+awk -v OFS="|" '$1!~/#/{ gsub(/"Motif:|"/,"",$10); print $1,$4,$5,$10,$11,$12 }' $te_gff > RowName
 # merge
 awk -v OFS="\t" '
   NR==FNR { k[$1]=$0; next }
